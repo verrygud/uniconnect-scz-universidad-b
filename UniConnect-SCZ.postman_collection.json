@@ -1,0 +1,462 @@
+{
+  "info": {
+    "name": "UniConnect SCZ - Universidad A, B y Centralizador",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Universidad A (NestJS + PostgreSQL, 3001), Universidad B (Laravel + MySQL, 3002) y UniConnect API (centralizador con adaptadores, 3000)."
+  },
+  "variable": [
+    {
+      "key": "uniA",
+      "value": "http://localhost:3001/api"
+    },
+    {
+      "key": "uniB",
+      "value": "http://localhost:3002/api"
+    },
+    {
+      "key": "uniconnect",
+      "value": "http://localhost:3000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Universidad A (NestJS - español)",
+      "item": [
+        {
+          "name": "A01 - Listar estudiantes (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{uniA}}/students",
+              "host": [
+                "{{uniA}}"
+              ],
+              "path": [
+                "students"
+              ]
+            }
+          }
+        },
+        {
+          "name": "A02 - Buscar por id (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{uniA}}/students/13",
+              "host": [
+                "{{uniA}}"
+              ],
+              "path": [
+                "students",
+                "13"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Universidad B (Laravel - inglés)",
+      "item": [
+        {
+          "name": "B01 - Estado de la API (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{uniB}}/",
+              "host": [
+                "{{uniB}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "name": "B02 - Listar estudiantes (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{uniB}}/students",
+              "host": [
+                "{{uniB}}"
+              ],
+              "path": [
+                "students"
+              ]
+            }
+          }
+        },
+        {
+          "name": "B03 - Buscar por id (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{uniB}}/students/1",
+              "host": [
+                "{{uniB}}"
+              ],
+              "path": [
+                "students",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "B04 - Buscar por código UCB10 (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{uniB}}/students/code/UCB10",
+              "host": [
+                "{{uniB}}"
+              ],
+              "path": [
+                "students",
+                "code",
+                "UCB10"
+              ]
+            }
+          }
+        },
+        {
+          "name": "B05 - Filtrar ACTIVE academic_status 1 (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{uniB}}/students/status/1",
+              "host": [
+                "{{uniB}}"
+              ],
+              "path": [
+                "students",
+                "status",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "B06 - Registrar estudiante (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{uniB}}/students",
+              "host": [
+                "{{uniB}}"
+              ],
+              "path": [
+                "students"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"student_code\": \"UCB20\",\n  \"identity_number\": \"7012345SC\",\n  \"first_name\": \"Mariana\",\n  \"last_name\": \"Lopez\",\n  \"program\": \"System Engineering\",\n  \"academic_level\": 4,\n  \"gpa\": 15.5,\n  \"academic_status\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "B07 - Registrar con gpa 25 (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{uniB}}/students",
+              "host": [
+                "{{uniB}}"
+              ],
+              "path": [
+                "students"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"student_code\": \"UCB21\",\n  \"identity_number\": \"7012346SC\",\n  \"first_name\": \"Mariana\",\n  \"last_name\": \"Lopez\",\n  \"program\": \"System Engineering\",\n  \"academic_level\": 4,\n  \"gpa\": 25,\n  \"academic_status\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "B08 - Código inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{uniB}}/students/code/UCB99",
+              "host": [
+                "{{uniB}}"
+              ],
+              "path": [
+                "students",
+                "code",
+                "UCB99"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "UniConnect API (centralizador)",
+      "item": [
+        {
+          "name": "C01 - Universidades conectadas (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{uniconnect}}/universidades",
+              "host": [
+                "{{uniconnect}}"
+              ],
+              "path": [
+                "universidades"
+              ]
+            }
+          }
+        },
+        {
+          "name": "C02 - Todos los estudiantes A + B (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{uniconnect}}/estudiantes",
+              "host": [
+                "{{uniconnect}}"
+              ],
+              "path": [
+                "estudiantes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "C03 - Estudiantes de la Universidad A (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{uniconnect}}/estudiantes/universidad/A",
+              "host": [
+                "{{uniconnect}}"
+              ],
+              "path": [
+                "estudiantes",
+                "universidad",
+                "A"
+              ]
+            }
+          }
+        },
+        {
+          "name": "C04 - Estudiantes de la Universidad B (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{uniconnect}}/estudiantes/universidad/B",
+              "host": [
+                "{{uniconnect}}"
+              ],
+              "path": [
+                "estudiantes",
+                "universidad",
+                "B"
+              ]
+            }
+          }
+        },
+        {
+          "name": "C05 - Buscar UCB10 en B, formato unificado (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{uniconnect}}/estudiantes/B/UCB10",
+              "host": [
+                "{{uniconnect}}"
+              ],
+              "path": [
+                "estudiantes",
+                "B",
+                "UCB10"
+              ]
+            }
+          }
+        },
+        {
+          "name": "C06 - Buscar UA-2026-001 en A, formato unificado (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{uniconnect}}/estudiantes/A/UA-2026-001",
+              "host": [
+                "{{uniconnect}}"
+              ],
+              "path": [
+                "estudiantes",
+                "A",
+                "UA-2026-001"
+              ]
+            }
+          }
+        },
+        {
+          "name": "C07 - Universidad no registrada C (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{uniconnect}}/estudiantes/universidad/C",
+              "host": [
+                "{{uniconnect}}"
+              ],
+              "path": [
+                "estudiantes",
+                "universidad",
+                "C"
+              ]
+            }
+          }
+        },
+        {
+          "name": "C08 - Estudiante inexistente en B (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{uniconnect}}/estudiantes/B/UCB99",
+              "host": [
+                "{{uniconnect}}"
+              ],
+              "path": [
+                "estudiantes",
+                "B",
+                "UCB99"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
