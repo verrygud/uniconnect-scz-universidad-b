@@ -1,0 +1,21 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/students"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nombres": "David",
+      "apellidos": "Añez Uriona",
+      "matricula": "UA-2025001",
+      "carrera": "Ingeniería de Sistemas",
+      "semestre": 6,
+      "promedio": 85,
+      "documento": "1234567",
+      "email": "david.anez@unia.edu.bo",
+      "estado": "ACTIVO"
+    }
+order: 3000

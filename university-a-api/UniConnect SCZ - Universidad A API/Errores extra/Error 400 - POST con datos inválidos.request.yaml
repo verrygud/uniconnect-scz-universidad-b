@@ -1,0 +1,17 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/students"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nombres": "",
+      "semestre": 15,
+      "promedio": 120,
+      "email": "correo-malo",
+      "estado": "EGRESADO"
+    }
+order: 2000

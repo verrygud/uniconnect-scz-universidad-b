@@ -1,0 +1,17 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/internships"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "matricula": "UA-2026-002",
+      "empresa": "",
+      "area": "QA",
+      "horas": 200,
+      "modalidad": "REMOTA"
+    }
+order: 8000

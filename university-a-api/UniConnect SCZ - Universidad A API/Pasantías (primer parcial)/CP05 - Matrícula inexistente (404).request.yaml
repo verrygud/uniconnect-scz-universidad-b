@@ -1,0 +1,17 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/internships"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "matricula": "UA-9999-999",
+      "empresa": "Soluciones Tecnologicas SCZ",
+      "area": "Desarrollo de Software",
+      "horas": 200,
+      "modalidad": "HIBRIDA"
+    }
+order: 5000

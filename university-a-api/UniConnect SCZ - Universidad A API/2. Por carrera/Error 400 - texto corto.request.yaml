@@ -1,0 +1,5 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/students/carrera/ab"
+method: GET
+order: 4000

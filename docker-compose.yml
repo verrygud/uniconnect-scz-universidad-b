@@ -1,0 +1,103 @@
+# UniConnect SCZ - levanta las universidades, sus bases de datos y el centralizador
+# Uso: docker compose up -d --build
+services:
+  # ---------- Universidad A: NestJS + TypeORM + PostgreSQL ----------
+  postgres-a:
+    image: postgres:16-alpine
+    container_name: uniconnect-postgres-a
+    restart: unless-stopped
+    ports:
+      - "5437:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: universidad_a
+    volumes:
+      - postgres_a_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d universidad_a"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  university-a-api:
+    build: ./university-a-api
+    container_name: uniconnect-university-a
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      DB_HOST: postgres-a
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: universidad_a
+    depends_on:
+      postgres-a:
+        condition: service_healthy
+
+  # ---------- Universidad B: Laravel + Eloquent + MySQL ----------
+  mysql-b:
+    image: mysql:8.4
+    container_name: uniconnect-mysql-b
+    restart: unless-stopped
+    ports:
+      - "3309:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: university_b
+      MYSQL_USER: uni_b
+      MYSQL_PASSWORD: uni_b_pass
+    volumes:
+      - mysql_b_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -proot --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  university-b-api:
+    build: ./university-b-api
+    container_name: uniconnect-university-b
+    restart: unless-stopped
+    ports:
+      - "3002:3002"
+    environment:
+      APP_NAME: "Universidad B API"
+      APP_ENV: local
+      APP_KEY: "base64:uI9QaYbE5kv5efovzrlyTFomDF0BHMmKmJqIEASugXU="
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:3002
+      LOG_CHANNEL: stderr
+      DB_CONNECTION: mysql
+      DB_HOST: mysql-b
+      DB_PORT: 3306
+      DB_DATABASE: university_b
+      DB_USERNAME: uni_b
+      DB_PASSWORD: uni_b_pass
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+    depends_on:
+      mysql-b:
+        condition: service_healthy
+
+  # ---------- UniConnect API: centralizador con adaptadores ----------
+  uniconnect-api:
+    build: ./uniconnect-api
+    container_name: uniconnect-api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      UNIVERSITY_A_URL: http://university-a-api:3001/api
+      UNIVERSITY_B_URL: http://university-b-api:3002/api
+    depends_on:
+      - university-a-api
+      - university-b-api
+
+volumes:
+  postgres_a_data:
+  mysql_b_data:

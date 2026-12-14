@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/students/promedio?minimo=abc"
+method: GET
+queryParams:
+  minimo: abc
+order: 3000
