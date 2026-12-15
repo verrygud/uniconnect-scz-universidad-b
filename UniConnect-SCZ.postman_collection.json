@@ -2,7 +2,7 @@
   "info": {
     "name": "UniConnect SCZ - Universidad A, B y Centralizador",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Universidad A (NestJS + PostgreSQL, 3001), Universidad B (Laravel + MySQL, 3002) y UniConnect API (centralizador con adaptadores, 3000)."
+    "description": "Universidad A (NestJS + PostgreSQL, 3001), Universidad B (Laravel + MySQL, 3002) y UniConnect API (patrón Adapter con contrato AcademicRecord, 3000)."
   },
   "variable": [
     {
@@ -274,7 +274,7 @@
       ]
     },
     {
-      "name": "UniConnect API (centralizador)",
+      "name": "UniConnect API (Adapter + AcademicRecord)",
       "item": [
         {
           "name": "C01 - Universidades conectadas (200)",
@@ -298,7 +298,7 @@
           }
         },
         {
-          "name": "C02 - Todos los estudiantes A + B (200)",
+          "name": "C02 - Registros académicos A + B (200)",
           "request": {
             "method": "GET",
             "header": [
@@ -308,18 +308,18 @@
               }
             ],
             "url": {
-              "raw": "{{uniconnect}}/estudiantes",
+              "raw": "{{uniconnect}}/registros-academicos",
               "host": [
                 "{{uniconnect}}"
               ],
               "path": [
-                "estudiantes"
+                "registros-academicos"
               ]
             }
           }
         },
         {
-          "name": "C03 - Estudiantes de la Universidad A (200)",
+          "name": "C03 - Registros de la Universidad A (200)",
           "request": {
             "method": "GET",
             "header": [
@@ -329,12 +329,12 @@
               }
             ],
             "url": {
-              "raw": "{{uniconnect}}/estudiantes/universidad/A",
+              "raw": "{{uniconnect}}/registros-academicos/universidad/A",
               "host": [
                 "{{uniconnect}}"
               ],
               "path": [
-                "estudiantes",
+                "registros-academicos",
                 "universidad",
                 "A"
               ]
@@ -342,7 +342,7 @@
           }
         },
         {
-          "name": "C04 - Estudiantes de la Universidad B (200)",
+          "name": "C04 - Registros de la Universidad B (200)",
           "request": {
             "method": "GET",
             "header": [
@@ -352,12 +352,12 @@
               }
             ],
             "url": {
-              "raw": "{{uniconnect}}/estudiantes/universidad/B",
+              "raw": "{{uniconnect}}/registros-academicos/universidad/B",
               "host": [
                 "{{uniconnect}}"
               ],
               "path": [
-                "estudiantes",
+                "registros-academicos",
                 "universidad",
                 "B"
               ]
@@ -365,7 +365,7 @@
           }
         },
         {
-          "name": "C05 - Buscar UCB10 en B, formato unificado (200)",
+          "name": "C05 - UCB10 transformado a AcademicRecord (200)",
           "request": {
             "method": "GET",
             "header": [
@@ -375,12 +375,12 @@
               }
             ],
             "url": {
-              "raw": "{{uniconnect}}/estudiantes/B/UCB10",
+              "raw": "{{uniconnect}}/registros-academicos/B/UCB10",
               "host": [
                 "{{uniconnect}}"
               ],
               "path": [
-                "estudiantes",
+                "registros-academicos",
                 "B",
                 "UCB10"
               ]
@@ -388,7 +388,7 @@
           }
         },
         {
-          "name": "C06 - Buscar UA-2026-001 en A, formato unificado (200)",
+          "name": "C06 - UA-2026-001 transformado a AcademicRecord (200)",
           "request": {
             "method": "GET",
             "header": [
@@ -398,12 +398,12 @@
               }
             ],
             "url": {
-              "raw": "{{uniconnect}}/estudiantes/A/UA-2026-001",
+              "raw": "{{uniconnect}}/registros-academicos/A/UA-2026-001",
               "host": [
                 "{{uniconnect}}"
               ],
               "path": [
-                "estudiantes",
+                "registros-academicos",
                 "A",
                 "UA-2026-001"
               ]
@@ -411,7 +411,7 @@
           }
         },
         {
-          "name": "C07 - Universidad no registrada C (404)",
+          "name": "C07 - Universidad no registrada (404)",
           "request": {
             "method": "GET",
             "header": [
@@ -421,12 +421,12 @@
               }
             ],
             "url": {
-              "raw": "{{uniconnect}}/estudiantes/universidad/C",
+              "raw": "{{uniconnect}}/registros-academicos/universidad/C",
               "host": [
                 "{{uniconnect}}"
               ],
               "path": [
-                "estudiantes",
+                "registros-academicos",
                 "universidad",
                 "C"
               ]
@@ -434,7 +434,7 @@
           }
         },
         {
-          "name": "C08 - Estudiante inexistente en B (404)",
+          "name": "C08 - Registro inexistente (404)",
           "request": {
             "method": "GET",
             "header": [
@@ -444,12 +444,12 @@
               }
             ],
             "url": {
-              "raw": "{{uniconnect}}/estudiantes/B/UCB99",
+              "raw": "{{uniconnect}}/registros-academicos/B/UCB99",
               "host": [
                 "{{uniconnect}}"
               ],
               "path": [
-                "estudiantes",
+                "registros-academicos",
                 "B",
                 "UCB99"
               ]
