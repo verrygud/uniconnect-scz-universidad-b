@@ -6,11 +6,12 @@ export class AppController {
   info() {
     return {
       api: 'UniConnect SCZ - Centralizador Académico',
+      contrato: 'AcademicRecord (src/contracts/academic-record.interface.ts)',
       endpoints: [
         'GET /api/universidades',
-        'GET /api/estudiantes',
-        'GET /api/estudiantes/universidad/:universidad',
-        'GET /api/estudiantes/:universidad/:codigoRegistro',
+        'GET /api/registros-academicos',
+        'GET /api/registros-academicos/universidad/:universidad',
+        'GET /api/registros-academicos/:universidad/:codigoRegistro',
       ],
     };
   }
